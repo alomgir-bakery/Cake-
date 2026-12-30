@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>স্বাদ হোম বেকাৰী | সতেজ ঘৰুৱা কেক</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c2185b;
+      --primary-dark: #8c0032;
+      --accent: #ff8a65;
+      --bg: #fff8f5;
+      --card: #ffffff;
+      --text: #2d1e24;
+      --muted: #6d5860;
+      --whatsapp: #25d366;
+      --border: #f2dce4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 100%);
+      padding: 36px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 16px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .cake-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cake-thumb {
+      height: 165px;
+      background: linear-gradient(135deg, #ffd1dc, #ffe0b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cake-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    .cake-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cake-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .cake-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff5f8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .price-highlight {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Price Table */
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #fce4ec;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Order Form */
+    .order-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(194, 24, 91, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .estimate-box {
+      background: #f1f8e9;
+      border: 1px dashed #66bb6a;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0;
+      font-weight: 700;
+      color: #1b5e20;
+    }
+
+    .info-box {
+      background: #fff3e0;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 18px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">🎂 <span id="headerBakeryName">স্বাদ হোম বেকাৰী</span></div>
+    <a href="#order" class="nav-btn">অৰ্ডাৰ কৰক</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">✨ ১০০% ঘৰত বনোৱা সতেজ ও এগলেছ কেক</div>
+    <h1 id="heroTitle">আপোনাৰ বিশেষ দিনটো মধুৰ কৰক সতেজ ঘৰুৱা কেকেৰে</h1>
+    <p>জন্মদিন, এনিভাৰ্চাৰী বা যিকোনো উৎসৱৰ বাবে আপোনাৰ পচন্দৰ ডিজাইন আৰু ফ্লেভাৰত কেক বনাই দিয়া হয়।</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">মেনু চাওক</a>
+      <a id="heroWaBtn" href="#" target="_blank" class="btn btn-whatsapp">💬 WhatsApp-ত কথা পাতক</a>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="container">
+    <h2 class="section-title">আমাৰ জনপ্ৰিয় কেকসমূহ</h2>
+    <p class="section-sub">পচন্দৰ ফ্লেভাৰ বাছি লৈ পোনপটীয়াকৈ অৰ্ডাৰ দিয়ক</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCakes('all', this)">সকলো</button>
+      <button class="filter-btn" onclick="filterCakes('classic', this)">ক্লাছিক</button>
+      <button class="filter-btn" onclick="filterCakes('chocolate', this)">চকলেট</button>
+      <button class="filter-btn" onclick="filterCakes('special', this)">স্পেচিয়েল / বেণ্ট’</button>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+  </section>
+
+  <!-- Price List -->
+  <section id="prices" class="container">
+    <h2 class="section-title">দামৰ তালিকা (Price List)</h2>
+    <p class="section-sub">সকলো কেক ১ পাউণ্ড (আধা কেজি) আৰু ২ পাউণ্ড (১ কেজি)-ত উপলব্ধ</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ফ্লেভাৰ</th>
+            <th>১ পাউণ্ড (৫০০ গ্ৰাম)</th>
+            <th>২ পাউণ্ড (১ কেজি)</th>
+          </tr>
+        </thead>
+        <tbody id="priceTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section id="order" class="container">
+    <h2 class="section-title">অনলাইন অৰ্ডাৰ ফৰ্ম</h2>
+    <p class="section-sub">তলৰ তথ্যখিনি পূৰণ কৰি টিপিলেই পোনপটীয়াকৈ WhatsApp-ত অৰ্ডাৰ যাব</p>
+
+    <div class="order-card">
+      <form id="orderForm">
+        <div class="two-col">
+          <div class="form-group">
+            <label for="customerName">আপোনাৰ নাম *</label>
+            <input type="text" id="customerName" placeholder="যেনে: ৰাহুল দাস" required />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">আপোনাৰ ফোন নম্বৰ *</label>
+            <input type="tel" id="customerPhone" placeholder="১০ অংকৰ নম্বৰ" required />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label for="cakeSelect">কেকৰ ফ্লেভাৰ বাছনি কৰক *</label>
+            <select id="cakeSelect" onchange="updateEstimate()"></select>
+          </div>
+          <div class="form-group">
+            <label for="cakeWeight">ওজন (Weight) *</label>
+            <select id="cakeWeight" onchange="updateEstimate()">
+              <option value="1">১ পাউণ্ড (আধা কেজি)</option>
+              <option value="2">২ পাউণ্ড (১ কেজি)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label for="eggType">প্ৰকাৰ</label>
+            <select id="eggType">
+              <option value="Eggless (নিৰামিষ)">Eggless (কণী নথকা)</option>
+              <option value="With Egg (কণী থকা)">With Egg (কণী থকা)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="deliveryDate">কেতিয়া লাগিব (তাৰিখ) *</label>
+            <input type="date" id="deliveryDate" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cakeMessage">কেকত কি নাম লিখিব?</label>
+          <input type="text" id="cakeMessage" placeholder="যেনে: Happy Birthday Riya" />
+        </div>
+
+        <div class="form-group">
+          <label for="address">ডেলিভাৰী / পিক-আপৰ ঠিকনা *</label>
+          <textarea id="address" rows="2" placeholder="আপোনাৰ গাঁও/চহৰ আৰু ওচৰৰ চিনাকি ঠাই লিখক" required></textarea>
+        </div>
+
+        <div class="estimate-box">
+          <span>আনুমানিক মুঠ দাম:</span>
+          <span id="estimatedPrice">₹৩৫০</span>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp" style="width: 100%; font-size: 1rem;">
+          📲 WhatsApp-ত অৰ্ডাৰ পঠিয়াওক
+        </button>
+      </form>
+
+      <div class="info-box">
+        <strong>অৰ্ডাৰৰ নিয়ম:</strong><br />
+        • সতেজ কেকৰ বাবে অনুগ্ৰহ কৰি অন্ততঃ <strong>২৪ ঘণ্টা আগতে</strong> অৰ্ডাৰ কৰক।<br />
+        • কাষ্টম ফটো বা বিশেষ ডিজাইনৰ বাবে WhatsApp-ত ফটো পঠিয়াব পাৰে।<br />
+        • অৰ্ডাৰ কনফাৰ্ম কৰিবলৈ ৫০% এডভান্স (UPI / GPay / PhonePe) প্ৰযোজ্য।
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong id="footerBakeryName">স্বাদ হোম বেকাৰী</strong><br />
+    <span id="footerLocation">অসম</span> • WhatsApp: <span id="footerPhone">8822309384</span>
+  </footer>
+
+  <a id="floatWaBtn" href="#" target="_blank" class="float-wa">💬 WhatsApp অৰ্ডাৰ</a>
+
+  <script>
+    // ======= আপোনাৰ ব্যৱসায়ৰ তথ্য (দৰকাৰ হ'লে ইয়াত সলনি কৰিব পাৰে) =======
+    const BAKERY_CONFIG = {
+      bakeryName: "স্বাদ হোম বেকাৰী",
+      whatsappNumber: "918822309384",
+      displayPhone: "8822309384",
+      location: "অসম"
+    };
+
+    const CAKES = [
+      {
+        id: "vanilla",
+        name: "ভেনিলা ক্ৰীম কেক",
+        category: "classic",
+        price1: 300,
+        price2: 580,
+        emoji: "🍰",
+        tag: "সৰ্বাধিক বিক্ৰী",
+        desc: "কোমল স্পঞ্জ আৰু সতেজ ভেনিলা হুইপিং ক্ৰীমেৰে সজোৱা।"
+      },
+      {
+        id: "chocolate",
+        name: "চকলেট ট্ৰাফল কেক",
+        category: "chocolate",
+        price1: 380,
+        price2: 720,
+        emoji: "🍫",
+        tag: "চকলেট প্ৰিয়",
+        desc: "গাঢ় ডাৰ্ক চকলেট গানাশ্ব আৰু চকলেট স্পঞ্জৰ অসাধাৰণ সোৱাদ।"
+      },
+      {
+        id: "blackforest",
+        name: "ব্লেক ফৰেষ্ট কেক",
+        category: "chocolate",
+        price1: 350,
+        price2: 680,
+        emoji: "🍒",
+        tag: "জনপ্ৰিয়",
+        desc: "চকলেট ফ্লেক্স, চফ্ট ক্ৰীম আৰু চেৰীৰে ভৰপূৰ।"
+      },
+      {
+        id: "butterscotch",
+        name: "বাটাৰস্কচ ক্ৰাঞ্চ কেক",
+        category: "classic",
+        price1: 360,
+        price2: 700,
+        emoji: "🍮",
+        tag: "ক্ৰাঞ্চি",
+        desc: "ঘৰত বনোৱা কেৰামেল ছচ আৰু মচমচীয়া বাটাৰস্কচ বাদাম।"
+      },
+      {
+        id: "pineapple",
+        name: "পাইনেপল ফ্ৰেছ কেক",
+        category: "classic",
+        price1: 330,
+        price2: 640,
+        emoji: "🍍",
+        tag: "সতেজ",
+        desc: "মাটিকঁঠালৰ মিঠা ক্ৰাশ্ব আৰু পাতল ক্ৰীমৰ সমাহাৰ।"
+      },
+      {
+        id: "bento",
+        name: "মিনি বেণ্ট’ কেক (Bento)",
+        category: "special",
+        price1: 220,
+        price2: 420,
+        emoji: "🎁",
+        tag: "ট্ৰেণ্ডিং",
+        desc: "সৰু উপহাৰ বা চাৰপ্ৰাইজৰ বাবে আকৰ্ষণীয় কাষ্টম বক্স কেক।"
+      }
+    ];
+
+    // Setup branding & direct WhatsApp links
+    document.getElementById("headerBakeryName").textContent = BAKERY_CONFIG.bakeryName;
+    document.getElementById("footerBakeryName").textContent = BAKERY_CONFIG.bakeryName;
+    document.getElementById("footerLocation").textContent = BAKERY_CONFIG.location;
+    document.getElementById("footerPhone").textContent = BAKERY_CONFIG.displayPhone;
+
+    const directWaUrl = `https://wa.me/${BAKERY_CONFIG.whatsappNumber}?text=${encodeURIComponent("নমস্কাৰ! মই এটা কেকৰ বিষয়ে জানিব বিচাৰোঁ।")}`;
+    document.getElementById("heroWaBtn").href = directWaUrl;
+    document.getElementById("floatWaBtn").href = directWaUrl;
+
+    // Render Cakes
+    function renderCakes(filter = "all") {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? CAKES : CAKES.filter(c => c.category === filter);
+
+      filtered.forEach(cake => {
+        const card = document.createElement("div");
+        card.className = "cake-card";
+        card.innerHTML = `
+          <div class="cake-thumb">
+            <span class="cake-tag">${cake.tag}</span>
+            <span>${cake.emoji}</span>
+          </div>
+          <div class="cake-body">
+            <h3>${cake.name}</h3>
+            <p class="cake-desc">${cake.desc}</p>
+            <div class="price-row">
+              <span>১ পাউণ্ড</span>
+              <span class="price-highlight">₹${cake.price1}</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="selectCakeForOrder('${cake.id}')">
+              এই কেকটো অৰ্ডাৰ কৰক
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCakes(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCakes(category);
+    }
+
+    // Render Price Table & Select Dropdown
+    function initMenuData() {
+      const tbody = document.getElementById("priceTableBody");
+      const select = document.getElementById("cakeSelect");
+
+      CAKES.forEach(cake => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${cake.name}</strong></td>
+            <td>₹${cake.price1}</td>
+            <td>₹${cake.price2}</td>
+          </tr>
+        `;
+        select.innerHTML += `<option value="${cake.id}">${cake.name}</option>`;
+      });
+
+      // Set minimum delivery date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById("deliveryDate").min = tomorrow.toISOString().split("T")[0];
+      updateEstimate();
+    }
+
+    function selectCakeForOrder(cakeId) {
+      document.getElementById("cakeSelect").value = cakeId;
+      updateEstimate();
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateEstimate() {
+      const cakeId = document.getElementById("cakeSelect").value;
+      const weight = document.getElementById("cakeWeight").value;
+      const cake = CAKES.find(c => c.id === cakeId) || CAKES[0];
+      const price = weight === "2" ? cake.price2 : cake.price1;
+      document.getElementById("estimatedPrice").textContent = `₹${price}`;
+    }
+
+    // Submit Order to WhatsApp
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const cakeId = document.getElementById("cakeSelect").value;
+      const weightVal = document.getElementById("cakeWeight").value;
+      const eggType = document.getElementById("eggType").value;
+      const date = document.getElementById("deliveryDate").value;
+      const msgOnCake = document.getElementById("cakeMessage").value.trim() || "একো লিখা নালাগে";
+      const address = document.getElementById("address").value.trim();
+
+      const cake = CAKES.find(c => c.id === cakeId);
+      const weightText = weightVal === "2" ? "২ পাউণ্ড (১ কেজি)" : "১ পাউণ্ড (আধা কেজি)";
+      const price = weightVal === "2" ? cake.price2 : cake.price1;
+
+      const orderMessage =
+        `নতুন কেক অৰ্ডাৰ (${BAKERY_CONFIG.bakeryName})\n` +
+        `----------------------------\n` +
+        `গ্ৰাহকৰ নাম: ${name}\n` +
+        `ফোন নম্বৰ: ${phone}\n` +
+        `কেকৰ ফ্লেভাৰ: ${cake.name}\n` +
+        `ওজন: ${weightText}\n` +
+        `প্ৰকাৰ: ${eggType}\n` +
+        `কেকত লিখিবলগীয়া নাম: ${msgOnCake}\n` +
+        `লাগিবলগীয়া তাৰিখ: ${date}\n` +
+        `ঠিকনা: ${address}\n` +
+        `আনুমানিক দাম: ₹${price}`;
+
+      const waLink = `https://wa.me
